@@ -122,8 +122,10 @@ export function initTalk(store) {
   }
 
   function startLive() {
-    $('modeNote').textContent = 'Live voice: speak now, then tap Done.';
-    $('talkDone').hidden = false;
+    $('modeNote').textContent = speech.usesSystemUI
+      ? 'Speak when the Android voice prompt opens.'
+      : 'Live voice: speak now, then tap Done.';
+    $('talkDone').hidden = speech.usesSystemUI;
     const started = speech.start({
       onTranscript(text) {
         $('transcript').innerHTML = esc(text) + '<span class="caret"></span>';
@@ -136,7 +138,9 @@ export function initTalk(store) {
           showParsed(text);
         } else if (failed) {
             $('textMode').click();
-            $('modeNote').textContent = 'The microphone is unavailable. Please type your tasks.';
+            $('modeNote').textContent = speech.usesSystemUI
+              ? 'Android voice recognition is unavailable. Use the keyboard microphone or type your tasks.'
+              : 'The microphone is unavailable. Please type your tasks.';
         } else {
           $('talkTitle').textContent = `${petName(store.getState())} didn't hear anything`;
           $('wave').classList.add('off');
@@ -148,7 +152,7 @@ export function initTalk(store) {
 
 
           $('transcript').textContent = '';
-          $('modeNote').textContent = 'Tap the red button to try again, or type below.';
+          $('modeNote').textContent = 'Choose Voice input to try again, or type below.';
         }
       }
     });
@@ -277,7 +281,7 @@ function open() {
     }
 
     // 切换到语音输入界面。
-  $('wave').hidden = false;
+  $('wave').hidden = speech.usesSystemUI;
   $('wave').classList.remove('off');
   $('transcript').hidden = false;
   $('transcript').textContent = '';
@@ -291,7 +295,13 @@ function open() {
   startLive();
 };
 
-  $('talkDone').onclick = () => speech.stop();
+  $('talkDone').onclick = () => {
+    $('talkDone').hidden = true;
+    $('wave').hidden = true;
+    $('talkTitle').textContent = 'Finishing voice input…';
+    $('modeNote').textContent = 'Waiting for the last words.';
+    speech.stop();
+  };
   $('talkClose').onclick = close;
   $('talkSheet').addEventListener('click', event => {
     if (event.target.id === 'talkSheet') close();
