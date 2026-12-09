@@ -8,7 +8,7 @@ from llm_parser import parse_tasks, ParseUnavailable
 
 ROOT = Path(__file__).resolve().parent.parent
 ALLOWED_ORIGINS = set(os.environ.get('ALLOWED_ORIGINS',
-    'http://localhost:8000,http://127.0.0.1:8000,https://ian-robotics.github.io'
+    'http://localhost:8000,http://127.0.0.1:8000,https://ian-robotics.github.io,https://localhost'
 ).split(','))
 ALLOWED_ORIGINS = {value.strip().rstrip('/') for value in ALLOWED_ORIGINS if value.strip()}
 # Render's public URL is trusted deployment configuration, not an incoming Host header.

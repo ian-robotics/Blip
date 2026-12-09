@@ -92,6 +92,8 @@
 
         <!-- Blip -->
         <section class="view" id="vBlip" aria-label="Blip" hidden>
+          <button class="btn blip-settings-trigger" id="openBlipSettings" type="button"
+            aria-haspopup="dialog" aria-controls="blip-settings">Settings</button>
           <div class="stage">
             <div class="big"><div id="bigPet"></div></div>
             <div class="blip-speech-wrap">
@@ -133,6 +135,20 @@
           <button class="mic" id="micBtn" type="button" aria-label="Add tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
           <button class="tab" id="tabBlip" aria-current="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h2v2H6zM16 4h2v2h-2zM8 6h8v2H8zM6 8h12v2H6zM4 10h16v4H4zM4 14h2v4H4zM18 14h2v4h-2zM8 16h3v2H8zM13 16h3v2h-3z"/><path fill="var(--screen)" d="M8 10h2v2H8zM14 10h2v2h-2z"/></svg>Blip</button>
         </nav>
+
+        <dialog class="blip-settings" id="blip-settings" aria-labelledby="blipSettingsTitle">
+          <header>
+            <h2 id="blipSettingsTitle">Blip settings</h2>
+            <form method="dialog"><button class="btn" type="submit" autofocus>Close</button></form>
+          </header>
+          <div class="blip-settings-actions">
+            <button class="btn" id="nextDay" type="button" aria-keyshortcuts="Control+Shift+S">Skip to tomorrow</button>
+            <button class="btn" id="reset" type="button">Reset demo</button>
+            <button class="btn" id="soundToggle" type="button">Sound: on</button>
+            <button class="btn" id="alertsToggle" type="button" hidden>Alerts: off</button>
+            <button class="btn" id="logout" type="button">Log out</button>
+          </div>
+        </dialog>
 
         <!-- Talk sheet -->
         <div class="sheet" id="talkSheet" hidden>
@@ -256,14 +272,6 @@
         <div class="toast" id="toast" hidden></div>
       </div></div>
 
-      <div class="controls">
-        <button class="btn" id="nextDay">Skip to tomorrow</button>
-        <button class="btn" id="reset">Reset demo</button>
-        <button class="btn" id="soundToggle" type="button">Sound: on</button>
-        <button class="btn" id="alertsToggle" type="button" hidden>Alerts: off</button>
-        <button class="btn" id="logout" type="button">Log out</button>
-        <p>Prototype controls: jump a day to test streaks, or start the demo over.</p>
-      </div>
     </div>
 
   </div>

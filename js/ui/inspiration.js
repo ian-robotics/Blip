@@ -197,11 +197,11 @@ export function initInspiration(store, { canShow, onOpen, notify, onAlertsChange
     notice.classList.remove('swiping');
     notice.style.transform = '';
     notice.classList.add(direction === 'keep' ? 'leave-keep' : 'leave-skip');
-    setTimeout(() => {
+    timers.push(schedule(() => {
       leaving = false;
       if (!active) notice.hidden = true;
       resetCard();
-    }, 220);
+    }, 220));
   }
   function scrollToTask(title) {
     onOpen();

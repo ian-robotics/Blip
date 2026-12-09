@@ -35,9 +35,13 @@
 .badge b{display:block;font-size:13px}
 .badge small{font-size:11px;color:var(--muted)}
 
-.controls{width:100%;max-width:370px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.controls .btn{background:var(--surface);border:1px solid var(--line);font-size:13px}
-.controls p{width:100%;text-align:center;font-size:12px;color:var(--muted)}
+.blip-settings-trigger{align-self:flex-end;min-height:44px}
+.blip-settings{width:min(340px,calc(100% - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:16px;border:1px solid var(--line);border-radius:20px;background:var(--screen);color:var(--ink);box-shadow:var(--shadow)}
+.blip-settings::backdrop{background:rgba(17,19,42,.55)}
+.blip-settings header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.blip-settings h2{font-size:20px}
+.blip-settings-actions{display:grid;gap:8px}
+.blip-settings .btn{min-height:44px}
 
 
 /* Original art is 48px pixel art. Use context sizes instead of SVG grid scales. */

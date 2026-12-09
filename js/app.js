@@ -20,6 +20,8 @@ import { toast, levelUp, showDayPenalty, showLevelDown } from './ui/feedback.js'
 // Composition root: connect domain state to browser UI and bind page actions once.
 // Guests share the original save; each Google account gets its own save in this browser.
 const store = createStore(createStorage(undefined, scopedKey(STORAGE_KEY)));
+const settings = $('blip-settings');
+const nextDay = $('nextDay');
 const timers = new Set();
 const celebratedFullnessDays = new Set();
 if (fullnessOf(store.getState()).count >= DAILY_FULLNESS_GOAL) {
@@ -247,9 +249,7 @@ $('levelDown').addEventListener('keydown', event => {
 });
 $('penaltyOk').onclick = () => {
   $('dayPenalty').hidden = true;
-  // The last day's Skip control is disabled, so focus the live view instead.
-  if (!$('nextDay').disabled) $('nextDay').focus();
-  else $('reset').focus();
+  $($('vBlip').hidden ? 'tabToday' : 'tabBlip').focus();
 };
 $('dayPenalty').addEventListener('keydown', event => {
   if (event.key === 'Escape') {
@@ -260,15 +260,32 @@ $('dayPenalty').addEventListener('keydown', event => {
     $('penaltyOk').focus();
   }
 });
-$('nextDay').onclick = () => {
-  if (history.isReviewing() || !$('levelDown').hidden || !$('dayPenalty').hidden || !$('login').hidden) return;
+const blockingPanels = ['login', 'intro', 'colorPicker', 'lvlUp', 'levelDown', 'dayPenalty', 'talkSheet'];
+const hasBlockingPanel = () => blockingPanels.some(id => !$(id).hidden);
+$('openBlipSettings').onclick = () => {
+  if (!settings.open && !hasBlockingPanel()) settings.showModal();
+};
+nextDay.onclick = () => {
+  if (nextDay.disabled || history.isReviewing() || hasBlockingPanel()) return;
+  if (settings.open) settings.close();
   store.advanceDay();
 };
+document.addEventListener('keydown', event => {
+  if (!event.ctrlKey || !event.shiftKey || event.metaKey || event.altKey || event.key.toLowerCase() !== 's') return;
+  event.preventDefault();
+  if (event.repeat || event.isComposing || event.target.closest('input, textarea, select, [contenteditable]')) return;
+  nextDay.click();
+});
 $('feedPet').onclick = () => {
   if (!history.isReviewing() && $('login').hidden) store.feedPet();
 };
 // Like Skip, Reset only works once someone has entered the app.
-$('reset').onclick = () => { if ($('login').hidden) store.reset(); };
+$('reset').onclick = () => {
+  if (!$('login').hidden) return;
+  settings.close();
+  store.reset();
+};
+$('logout').addEventListener('click', () => settings.close());
 function drawSoundToggle() {
   $('soundToggle').textContent = isSoundOn() ? 'Sound: on' : 'Sound: off';
   $('soundToggle').setAttribute('aria-pressed', String(isSoundOn()));
@@ -287,6 +304,7 @@ function drawAlertsToggle() {
   $('alertsToggle').setAttribute('aria-pressed', String(permission === 'granted'));
 }
 $('alertsToggle').onclick = async () => {
+  settings.close();
   const permission = alertPermission();
   if (permission === 'default') {
     await requestAlerts();
@@ -305,8 +323,7 @@ refresh(store.getState());
 
 initInspiration(store, {
   // Cards also appear in a background tab, where they trigger a system notification.
-  canShow: () => !history.isReviewing() &&
-    ['login','intro','colorPicker','lvlUp','levelDown','dayPenalty','talkSheet'].every(id => $(id).hidden),
+  canShow: () => !history.isReviewing() && !settings.open && !hasBlockingPanel(),
   onAlertsChange: drawAlertsToggle,
   onOpen: () => showView('today'),
   notify: toast

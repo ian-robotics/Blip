@@ -7,7 +7,17 @@
   "scripts": {
     "start": "python3 scripts/serve.py",
     "test": "node --test",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "android:sync": "mkdir -p www && cp index.html privacy.html www/ && cp -R css js assets marketing www/ && cap sync android"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/core": "^8.6.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.3"
+  }
 }

@@ -14,8 +14,7 @@
   }
 
   .top,
-  footer,
-  .controls p {
+  footer {
     display: none;
   }
 
@@ -62,31 +61,12 @@
   }
 
   .dock {
-    padding-bottom: 8px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
   }
 
-  .controls {
-    flex-shrink: 0;
-    align-self: stretch;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-    padding: 8px max(12px, env(safe-area-inset-right, 0px))
-      max(8px, env(safe-area-inset-bottom, 0px))
-      max(12px, env(safe-area-inset-left, 0px));
-    background: var(--screen);
-    border-top: 1px solid var(--line);
-  }
-
-  .controls .btn,
   .tab,
   .view .btn {
     min-height: 44px;
-  }
-
-  .controls .btn {
-    padding: 8px;
-    font-size: 13px;
   }
 
   .sec-h {
